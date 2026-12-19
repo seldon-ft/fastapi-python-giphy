@@ -1,0 +1,17 @@
+[project]
+name = "fastapi-python-giphy"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "flohms18", email = "trouilletflorent@outlook.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+fastapi-python-giphy = "fastapi_python_giphy:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
