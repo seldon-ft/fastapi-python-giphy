@@ -7,7 +7,9 @@ authors = [
     { name = "flohms18", email = "trouilletflorent@outlook.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi[standard]>=0.168.3",
+]
 
 [project.scripts]
 fastapi-python-giphy = "fastapi_python_giphy:main"
