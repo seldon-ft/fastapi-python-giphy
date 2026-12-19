@@ -1,4 +1,10 @@
-def hello():
-    print("Hello There !")
+from fastapi import FastAPI
 
-hello()
+app = FastAPI()
+
+@app.get('/')
+async def root():
+    return {
+        'Hello ' : 'There'
+    }
+
