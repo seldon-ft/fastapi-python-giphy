@@ -27,12 +27,11 @@ async def index(request : Request):
     random = os.environ.get('RANDOM_BASE')
 
     print(base_url + random)
-    headers = {
-        'Authorization': api_key,
-        'Content-Type': 'application/json'
+    params = {
+        'api_key' : api_key
     }
 
-    gif = requests.get(base_url + random, headers=headers)
+    gif = requests.get(base_url + random, params=params)
     print(gif)
 
     return templates.TemplateResponse(
