@@ -20,11 +20,15 @@ templates = Jinja2Templates(directory="templates")
 
 @app.get('/', response_class=HTMLResponse)
 async def index(request : Request):
+
+    james = 'Hello There'
+
     return templates.TemplateResponse(
         request=request,
         name='index.html',
         context= {
-            'jack' : "Sparrow"
+            'jack' : "Sparrow",
+            'hello' : james
         }
     )
     
