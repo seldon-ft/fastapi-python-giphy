@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+import requests
 
 load_dotenv()
 import os
@@ -21,14 +22,22 @@ templates = Jinja2Templates(directory="templates")
 @app.get('/', response_class=HTMLResponse)
 async def index(request : Request):
 
-    james = 'Hello There'
+    api_key = os.get.environ.get('API_KEY')
+    api_url = os.get.environ.get('API_URL')
+    fetch = os.get.environ.get('BASE_URL')
+    headers = {
+        'Authorization': api_key,
+        'Content-Type': 'application/json'
+    }
+
+    gif = requests.get(api_url + fetch, headers=headers)
+    print(gif)
 
     return templates.TemplateResponse(
         request=request,
         name='index.html',
         context= {
             'jack' : "Sparrow",
-            'hello' : james
         }
     )
     
