@@ -23,14 +23,16 @@ templates = Jinja2Templates(directory="templates")
 async def index(request : Request):
 
     api_key = os.environ.get('API_KEY')
-    api_url = os.environ.get('API_URL')
-    fetch = os.environ.get('BASE_URL')
+    base_url = os.environ.get('BASE_URL')
+    random = os.environ.get('RANDOM_BASE')
+
+    print(base_url + random)
     headers = {
         'Authorization': api_key,
         'Content-Type': 'application/json'
     }
 
-    gif = requests.get(api_url + fetch, headers=headers)
+    gif = requests.get(base_url + random, headers=headers)
     print(gif)
 
     return templates.TemplateResponse(
