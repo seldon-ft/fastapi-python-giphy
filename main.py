@@ -32,13 +32,14 @@ async def index(request : Request):
     }
 
     gif = requests.get(base_url + random, params=params)
-    print(gif)
+    clean = gif.json()
+    print(clean['data']['url'])
 
     return templates.TemplateResponse(
         request=request,
         name='index.html',
         context= {
-            'jack' : gif.json(),
+            'jack' : clean,
         }
     )
     
