@@ -22,9 +22,9 @@ templates = Jinja2Templates(directory="templates")
 @app.get('/', response_class=HTMLResponse)
 async def index(request : Request):
 
-    api_key = os.get.environ.get('API_KEY')
-    api_url = os.get.environ.get('API_URL')
-    fetch = os.get.environ.get('BASE_URL')
+    api_key = os.environ.get('API_KEY')
+    api_url = os.environ.get('API_URL')
+    fetch = os.environ.get('BASE_URL')
     headers = {
         'Authorization': api_key,
         'Content-Type': 'application/json'
