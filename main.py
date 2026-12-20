@@ -39,7 +39,7 @@ async def index(request : Request):
         request=request,
         name='index.html',
         context= {
-            'jack' : "Sparrow",
+            'jack' : gif.json(),
         }
     )
     
