@@ -1,2 +1,8 @@
 @import "tailwindcss";
 @source "../../templates";
+
+@theme {
+    --color-seldon : #12142A;
+    --color-paper : #f6f6f3;
+    --color-violet : #818cf8;
+}
