@@ -9,7 +9,7 @@ load_dotenv()
 import os
 
 
-load_dotenv()
+
 
 # App Config
 
@@ -20,7 +20,7 @@ templates = Jinja2Templates(directory="templates")
 # App Routes
 
 @app.get('/', response_class=HTMLResponse)
-async def index(request : Request):
+def index(request : Request):
 
     api_key = os.environ.get('API_KEY')
     base_url = os.environ.get('BASE_URL')
@@ -33,7 +33,7 @@ async def index(request : Request):
 
     fetch_gif = requests.get(base_url + random, params=params)
     gif = fetch_gif.json()
-    picture = gif['data']['url']
+    picture = gif['data']['images']['original']['url']
     print(picture)
 
     return templates.TemplateResponse(
