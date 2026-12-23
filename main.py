@@ -45,3 +45,9 @@ def index(request : Request):
     )
     
 
+def hello():
+    print('James Bond')
+
+
+hello()
+
