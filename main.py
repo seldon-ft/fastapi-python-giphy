@@ -43,11 +43,5 @@ def index(request : Request):
             'jack' : picture,
         }
     )
-    
 
-def hello():
-    print('James Bond')
-
-
-hello()
 
